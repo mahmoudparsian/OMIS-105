@@ -35,12 +35,12 @@ crash).
    concurrency problems, isolation levels, and the same four problems run in
    DuckDB with **two users** (`A> ` / `B> `). It ends with a **cheat sheet** and
    nine **"Check yourself"** questions (with answers) for the final exam.
-2. [`transactions_demo_1.py`](transactions_demo_1.py) — Marimo notebook for
+2. [`notebook_transactions_demo_1.py`](notebook_transactions_demo_1.py) — Marimo notebook for
    Part 1: auto-commit, `COMMIT`, `ROLLBACK`, a failed statement that aborts the
    transaction, `COMMIT` after an error (saves nothing), `PRIMARY KEY` /
    `NOT NULL` / `CHECK`, a safe `transfer()` function, no `SAVEPOINT` in DuckDB,
    and durability tested with a database file.
-3. [`transactions_demo_2.py`](transactions_demo_2.py) — Marimo notebook for
+3. [`notebook_transactions_demo_2.py`](notebook_transactions_demo_2.py) — Marimo notebook for
    Part 2 on ShopSmart (`data/`): one order = one transaction, a wrong product
    and too little stock (both rolled back), `place_order()`, `process_return()`
    (only `completed` orders; the refund is what the items cost, not the stored
@@ -73,8 +73,8 @@ For this week's topic on its own, see
 | File | What It Is |
 |------|-----------|
 | `transactions_are_explained.md` | Slide deck — Part 1 and Part 2, with real DuckDB sessions |
-| `transactions_demo_1.py` | Part 1 notebook: the `accounts` table (bank) |
-| `transactions_demo_2.py` | Part 2 notebook: ShopSmart orders, returns, two users |
+| `notebook_transactions_demo_1.py` | Part 1 notebook: the `accounts` table (bank) |
+| `notebook_transactions_demo_2.py` | Part 2 notebook: ShopSmart orders, returns, two users |
 | `course_review_weeks_01_to_10.py` | December 3: the whole course, Weeks 1–10, in one notebook |
 | `data/` | ShopSmart CSVs: `products`, `orders`, `order_items` (used by `transactions_demo_2.py`), and `categories`, `customers`, `shipping`, `reviews`, `suppliers`, `product_suppliers` (all 9 used by the course review) |
 
