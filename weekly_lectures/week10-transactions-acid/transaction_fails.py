@@ -1,11 +1,18 @@
-"""A transaction that FAILS: try to move $600 from Alice (who has only $500) to Bob.
+"""
+A transaction that FAILS: 
+
+try to move $600 from Alice (who has only $500) to Bob.
 
 Run it from a terminal:
     python3 transaction_fails.py
 
-The first UPDATE (Bob +600) works. The second (Alice -600) breaks the rule
-CHECK (balance >= 0), so the program calls ROLLBACK and BOTH changes are undone:
-all or nothing (atomicity). Bob does not keep the $600.
+The first UPDATE (Bob +600) works. 
+
+The second (Alice -600) breaks the rule CHECK (balance >= 0), 
+so the program calls ROLLBACK and BOTH changes are undone:
+all or nothing (atomicity). 
+
+Bob does not keep the $600.
 """
 
 import duckdb

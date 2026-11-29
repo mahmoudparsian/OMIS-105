@@ -1,9 +1,14 @@
-"""A transaction that SUCCEEDS: move $100 from Alice to Bob.
+"""
+A transaction that SUCCEEDS: move $100 from Alice to Bob.
 
 Run it from a terminal:
+
     python3 transaction_succeeds.py
 
-The two UPDATEs form one unit. Both work, so COMMIT saves both.
+The two UPDATEs form one unit. 
+
+Both work, so COMMIT saves both.
+
 The total money in the bank stays $700.
 """
 
