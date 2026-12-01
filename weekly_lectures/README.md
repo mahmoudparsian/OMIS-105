@@ -25,6 +25,12 @@ topics.
 | 9 | [`week09-ranking-functions/`](week09-ranking-functions/) | Ranking functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`) — `ranking_slides_1.md`, `ranking_slides_2.md` |
 | 10 | [`week10-transactions-acid/`](week10-transactions-acid/) | Transactions & ACID |
 
+### Course review (December 3)
+
+[`REVIEW_of_10_WEEKS/`](REVIEW_of_10_WEEKS/) holds one notebook that reviews
+Weeks 1 to 10 on the ShopSmart database, with common mistakes and practice
+questions for the final exam.
+
 ### Bonus weeks (optional)
 
 Two weeks moved to [`bonus/`](bonus/) when Joins II and Subqueries were
@@ -58,6 +64,7 @@ downloads one week as a single ZIP file. Inside it are two folders:
 | 8 | [`week08-database-design.zip`](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/week08-database-design.zip) |
 | 9 | [`week09-ranking-functions.zip`](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/week09-ranking-functions.zip) |
 | 10 | [`week10-transactions-acid.zip`](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/week10-transactions-acid.zip) |
+| Review | [`REVIEW_of_10_WEEKS.zip`](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/REVIEW_of_10_WEEKS.zip) |
 | Bonus | [`bonus-week11-project-integration.zip`](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/bonus-week11-project-integration.zip) |
 | Bonus | [`bonus-week12-review-modern-data.zip`](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/bonus-week12-review-modern-data.zip) |
 | Bonus | [`bonus-week13-query-performance.zip`](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/bonus-week13-query-performance.zip) |

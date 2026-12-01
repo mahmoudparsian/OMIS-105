@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build one ZIP per week for students who do not use git.
 #
-#   weekNN-topic.zip          (and bonus-weekNN-topic.zip for weekly_lectures/bonus/)
+#   weekNN-topic.zip          (and bonus-weekNN-topic.zip for weekly_lectures/bonus/,
+#                              REVIEW_of_10_WEEKS.zip for the course review)
 #   └── weekNN-topic/
 #       ├── lectures/   ← weekly_lectures/weekNN-topic/
 #       └── review/     ← weekly_reviews/weekNN-topic/
@@ -48,3 +49,9 @@ for lec in weekly_lectures/bonus/week*/; do
   [ -d "$lec" ] || continue
   build_one "$lec" "bonus-$(basename "$lec")"
 done
+
+# Course review (Weeks 1-10): weekly_lectures/REVIEW_of_10_WEEKS/
+#   → REVIEW_of_10_WEEKS.zip (lectures/ only: there is no weekly_reviews/ twin)
+if [ -d weekly_lectures/REVIEW_of_10_WEEKS ]; then
+  build_one weekly_lectures/REVIEW_of_10_WEEKS REVIEW_of_10_WEEKS
+fi

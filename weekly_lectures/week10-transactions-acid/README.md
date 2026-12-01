@@ -53,17 +53,8 @@ starts again from the same data, so the sections can run in any order.
 
 ## December 3 — Course Review
 
-The last class before the final exam reviews the whole course in one notebook:
-
-- [`course_review_weeks_01_to_10.py`](course_review_weeks_01_to_10.py) — Weeks 1
-  to 10 on the ShopSmart database (`data/`, all 9 tables, created **with** their
-  keys), one section per week: first look (`SHOW TABLES`, `DESCRIBE`) → keys and
-  relationships (1:N, M:N) → `SELECT` / `WHERE` / `NULL` / `ENUM` / CRUD with a
-  sequence → `GROUP BY` / `HAVING` (with a chart) → `INNER` / `LEFT` joins → 3+
-  tables, `RIGHT JOIN`, self-join → subqueries and a CTE (and the `NOT IN` trap) →
-  1NF / 2NF / 3NF → `ROW_NUMBER` / `RANK` / `DENSE_RANK` and a **live top-N per
-  category** (pick a category and N) → a transaction with `ROLLBACK`. It ends with
-  a "Can you …?" checklist for the final exam.
+The course review notebook (Weeks 1 to 10 in one notebook) moved to its own folder:
+[`../REVIEW_of_10_WEEKS/`](../REVIEW_of_10_WEEKS/).
 
 For this week's topic on its own, see
 [`../../weekly_reviews/week10-transactions-acid/`](../../weekly_reviews/week10-transactions-acid/).
@@ -75,14 +66,13 @@ For this week's topic on its own, see
 | `transactions_are_explained.md` | Slide deck — Part 1 and Part 2, with real DuckDB sessions |
 | `notebook_transactions_demo_1.py` | Part 1 notebook: the `accounts` table (bank) |
 | `notebook_transactions_demo_2.py` | Part 2 notebook: ShopSmart orders, returns, two users |
-| `course_review_weeks_01_to_10.py` | December 3: the whole course, Weeks 1–10, in one notebook |
-| `data/` | ShopSmart CSVs: `products`, `orders`, `order_items` (used by `transactions_demo_2.py`), and `categories`, `customers`, `shipping`, `reviews`, `suppliers`, `product_suppliers` (all 9 used by the course review) |
+| `data/` | ShopSmart CSVs: `products`, `orders`, `order_items` (used by `notebook_transactions_demo_2.py`), and 6 more tables (a copy of all 9 is in `../REVIEW_of_10_WEEKS/data/`) |
 
 Run the notebooks from inside this folder:
 
 ```bash
 cd weekly_lectures/week10-transactions-acid
-marimo edit transactions_demo_1.py
+marimo edit notebook_transactions_demo_1.py
 ```
 
 Every result in the slides and notebooks comes from running the SQL in DuckDB 2.0.
