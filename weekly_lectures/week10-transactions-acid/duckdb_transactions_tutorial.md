@@ -1,4 +1,5 @@
 ---
+
 marp: true
 theme: default
 paginate: true
@@ -44,6 +45,7 @@ style: |
     padding: 10px 15px;
     font-size: 0.9em;
   }
+  
 ---
 
 # 🦆 Mastering Database Transactions in DuckDB

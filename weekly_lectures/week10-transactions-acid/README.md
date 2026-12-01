@@ -2,10 +2,12 @@
 
 📦 **[Download Week 10 as a ZIP](https://github.com/mahmoudparsian/OMIS-105/releases/download/weekly-zips/week10-transactions-acid.zip)** — this week's lectures and review, in one file. No git needed.
 
-A **transaction** is a group of SQL statements that the database treats as
-**one unit**: either all of them take effect, or none of them do. Moving money
-from Alice to Bob, placing an order, processing a return — each is several
-statements that must happen **together**.
+A **transaction** is a group of SQL statements that 
+the database treats as **one unit**: either all of 
+them take effect, or none of them do. Moving money
+from Alice to Bob, placing an order, processing a 
+return — each is several statements that must happen 
+**together**.
 
 | Command | What it does |
 |---|---|
@@ -13,14 +15,17 @@ statements that must happen **together**.
 | `COMMIT` | save every change since `BEGIN` |
 | `ROLLBACK` | undo every change since `BEGIN` |
 
-Without `BEGIN`, every statement is saved at once (**auto-commit**).
+Without `BEGIN`, every statement is saved at once 
+(**auto-commit**).
 
-**ACID** names the four guarantees: **A**tomicity (all or nothing),
-**C**onsistency (every declared rule holds), **I**solation (users at the same
-time don't interfere), **D**urability (after `COMMIT`, the change survives a
+**ACID** names the four guarantees: <br>
+* **A**tomicity (all or nothing),
+* **C**onsistency (every declared rule holds), 
+* **I**solation (users at the same time don't interfere),
+* **D**urability (after `COMMIT`, the change survives a
 crash).
 
-## Session — December 1
+## Session — Week 10
 
 1. [`transactions_are_explained.md`](transactions_are_explained.md) — the slide
    deck (94 slides). Almost every example is a **DuckDB session**: what you type
