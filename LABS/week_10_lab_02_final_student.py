@@ -9,6 +9,7 @@ def _(mo):
     mo.md("""
     # OMIS 105 — Week 10: Final Lab
     ## Lab 2 — Aggregation, Joins & Ranking · Student
+    ## Lab 2 — Aggregation, Joins & Ranking · Student
 
     This is the **last lab of the course**. It brings three big ideas
     together on one small **Campus Store** database:
