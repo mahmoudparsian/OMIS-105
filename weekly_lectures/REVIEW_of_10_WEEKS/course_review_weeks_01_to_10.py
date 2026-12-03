@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.23.10"
+__generated_with = "0.24.2"
 app = marimo.App(width="medium", sql_output="pandas")
 
 
@@ -14,9 +14,10 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # OMIS 105 — Course Review: Weeks 1 to 10 in One Notebook
+    ## OMIS 105 — Course Review: Weeks 1 to 10 in one Notebook
 
-    **OMIS 105 — Introduction to Database Management Systems** · December 3, the last class before the final exam
+    * **OMIS 105 — Introduction to Database Management Systems**
+    * * December 3, the last class before the final exam
 
     One database, **ShopSmart** (an online store), and one section per week. Every
     query answers a business question, written above it in one sentence. Every number
@@ -510,16 +511,34 @@ def _(mo):
     return
 
 
-@app.cell
-def _(sql):
-    sql("""
+app._unparsable_cell(
+    """
+    -- This query looks at a table called shipping and counts 
+    -- rows in three different ways to demonstrate how SQL handles 
+    -- missing (NULL) values:
+    -- 1. with_is_null: Counts every shipment where the 
+    --    delivery_date is missing (blank/unknown). This is the 
+    --    correct way to check for missing data in SQL.
+    -- 2. with_equals_null: Tries to count shipments where delivery_date 
+    --    equals NULL. This will always return 0, because in SQL, NULL 
+    --    represents an \"unknown\" value—nothing can ever be \"equal to\" 
+    --    unknown (not even another NULL).
+    -- 3. all_shipments: Counts the total number of rows (shipments) in 
+    --    the entire table, regardless of whether they have a delivery 
+    --    date or not.In short, it compares the right way (IS NULL) and 
+    --    the wrong way (= NULL) to count undelivered shipments alongside 
+    --    the total shipment count, using DuckDB's FILTER clause to do all 
+    --     three counts in a single pass.
+    sql(\"\"\"
         SELECT
             COUNT(*) FILTER (WHERE delivery_date IS NULL) AS with_is_null,
             COUNT(*) FILTER (WHERE delivery_date = NULL)  AS with_equals_null,
             COUNT(*)                                      AS all_shipments
         FROM shipping
-    """)
-    return
+    \"\"\")
+    """,
+    name="_"
+)
 
 
 @app.cell(hide_code=True)
@@ -1695,74 +1714,74 @@ def _(mo, sql):
     _practice = [
         ("P1 (Week 3) · Which customers joined in 2024 and live in California or Oregon? Oldest join date first.",
          """SELECT customer_id, first_name, last_name, state, join_date
-FROM customers
-WHERE YEAR(join_date) = 2024
-  AND state IN ('CA', 'OR')
-ORDER BY join_date, customer_id"""),
+    FROM customers
+    WHERE YEAR(join_date) = 2024
+      AND state IN ('CA', 'OR')
+    ORDER BY join_date, customer_id"""),
         ("P2 (Week 4) · For each carrier: number of shipments, average shipping cost, and number delivered. Only carriers whose average cost is above $14.",
          """SELECT carrier,
-       COUNT(*)                     AS num_shipments,
-       ROUND(AVG(shipping_cost), 2) AS average_cost,
-       COUNT(delivery_date)         AS num_delivered
-FROM shipping
-GROUP BY carrier
-HAVING AVG(shipping_cost) > 14
-ORDER BY average_cost DESC"""),
+           COUNT(*)                     AS num_shipments,
+           ROUND(AVG(shipping_cost), 2) AS average_cost,
+           COUNT(delivery_date)         AS num_delivered
+    FROM shipping
+    GROUP BY carrier
+    HAVING AVG(shipping_cost) > 14
+    ORDER BY average_cost DESC"""),
         ("P3 (Weeks 4–6) · Number of reviews and average rating per category name. Only categories whose average rating is below 4.",
          """SELECT c.category_name,
-       COUNT(*)                AS num_reviews,
-       ROUND(AVG(r.rating), 2) AS average_rating
-FROM reviews AS r
-INNER JOIN products   AS p ON p.product_id  = r.product_id
-INNER JOIN categories AS c ON c.category_id = p.category_id
-GROUP BY c.category_name
-HAVING AVG(r.rating) < 4
-ORDER BY average_rating, c.category_name"""),
+           COUNT(*)                AS num_reviews,
+           ROUND(AVG(r.rating), 2) AS average_rating
+    FROM reviews AS r
+    INNER JOIN products   AS p ON p.product_id  = r.product_id
+    INNER JOIN categories AS c ON c.category_id = p.category_id
+    GROUP BY c.category_name
+    HAVING AVG(r.rating) < 4
+    ORDER BY average_rating, c.category_name"""),
         ("P4 (Week 6) · How many 1-star reviews does each category have? Show every category, 0 included.",
          """SELECT c.category_name, COUNT(r.review_id) AS one_star_reviews
-FROM categories AS c
-LEFT JOIN products AS p ON p.category_id = c.category_id
-LEFT JOIN reviews  AS r ON r.product_id  = p.product_id
-                       AND r.rating = 1        -- in ON, not in WHERE
-GROUP BY c.category_name
-ORDER BY one_star_reviews, c.category_name"""),
+    FROM categories AS c
+    LEFT JOIN products AS p ON p.category_id = c.category_id
+    LEFT JOIN reviews  AS r ON r.product_id  = p.product_id
+                           AND r.rating = 1        -- in ON, not in WHERE
+    GROUP BY c.category_name
+    ORDER BY one_star_reviews, c.category_name"""),
         ("P5 (Week 7) · How many customers have never written a 5-star review?",
          """SELECT COUNT(*) AS customers_without_5_star_review
-FROM customers AS c
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM reviews AS r
-    WHERE r.customer_id = c.customer_id
-      AND r.rating = 5
-)"""),
+    FROM customers AS c
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM reviews AS r
+        WHERE r.customer_id = c.customer_id
+          AND r.rating = 5
+    )"""),
         ("P6 (Week 7) · How many orders hold more items (sum of quantity) than the average order?",
          """WITH per_order AS (
-    SELECT order_id, SUM(quantity) AS items
-    FROM order_items
-    GROUP BY order_id
-)
-SELECT COUNT(*) AS orders_above_average
-FROM per_order
-WHERE items > (SELECT AVG(items) FROM per_order)"""),
+        SELECT order_id, SUM(quantity) AS items
+        FROM order_items
+        GROUP BY order_id
+    )
+    SELECT COUNT(*) AS orders_above_average
+    FROM per_order
+    WHERE items > (SELECT AVG(items) FROM per_order)"""),
         ("P7 (Week 9) · Rank the states by number of customers, most first, with no gaps in the ranks.",
          """SELECT state,
-       COUNT(*) AS num_customers,
-       DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS state_rank
-FROM customers
-GROUP BY state
-ORDER BY state_rank, state"""),
+           COUNT(*) AS num_customers,
+           DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS state_rank
+    FROM customers
+    GROUP BY state
+    ORDER BY state_rank, state"""),
         ("P8 (Week 9) · For each category, the 2 most expensive products (ties included).",
          """WITH ranked AS (
-    SELECT c.category_name, p.product_name, p.price,
-           DENSE_RANK() OVER (PARTITION BY c.category_name
-                              ORDER BY p.price DESC) AS price_rank
-    FROM products AS p
-    INNER JOIN categories AS c ON c.category_id = p.category_id
-)
-SELECT category_name, price_rank, product_name, price
-FROM ranked
-WHERE price_rank <= 2
-ORDER BY category_name, price_rank, product_name"""),
+        SELECT c.category_name, p.product_name, p.price,
+               DENSE_RANK() OVER (PARTITION BY c.category_name
+                                  ORDER BY p.price DESC) AS price_rank
+        FROM products AS p
+        INNER JOIN categories AS c ON c.category_id = p.category_id
+    )
+    SELECT category_name, price_rank, product_name, price
+    FROM ranked
+    WHERE price_rank <= 2
+    ORDER BY category_name, price_rank, product_name"""),
     ]
     mo.accordion({
         _question: mo.vstack([mo.md(f"```sql\n{_query}\n```"), sql(_query)])
