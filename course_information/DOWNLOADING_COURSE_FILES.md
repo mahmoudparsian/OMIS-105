@@ -1,12 +1,37 @@
 # Downloading Course Files
 
-## 📦 One ZIP File per Week — No Git Needed
+There are **three ways** to get the course files. Pick the one that suits you:
+
+| # | Route | Best for | Account needed? |
+|:-:|---|---|:-:|
+| 1 | [**GitHub in your web browser**](#1-github-in-your-web-browser) | Reading slides and notebooks online; grabbing a single file | No |
+| 2 | [**Download a ZIP file**](#2-download-a-zip-file--no-git-needed) | One week, ready to run | No |
+| 3 | [**GitHub Desktop**](#3-github-desktop--optional) | The whole course on your laptop, updated with one click | Yes (free) |
+
+Routes 2 and 3 give you the same files. Route 2 is all you need; route 3 is
+optional.
+
+## 1. GitHub in Your Web Browser
+
+Open the course repository:
+**<https://github.com/mahmoudparsian/OMIS-105>**. No account, nothing to install.
+
+- **Read online:** click through the folders. GitHub shows slides (`.md`)
+  and `README.md` files as formatted pages, and PDFs in the browser.
+- **Download one file:** open the file, then click the **Download raw
+  file** button (⤓) at the top right of the file view. A notebook usually
+  also needs its data folder, so to *run* notebooks use route 2 or 3.
+- **Download everything once:** on the repository page, green **Code**
+  button → **Download ZIP**. You get the whole course (large, and no
+  automatic updates: download again to get new files).
+
+## 2. Download a ZIP File — No Git Needed
 
 You do **not** need git to get the course files. Each week of the
 course is ready as **one ZIP file**. Click a link, unzip the file,
 and you have everything for that week.
 
-## ⬇️ Download Links
+### ⬇️ Download Links
 
 | Week | Topic | Download |
 |------|-------|----------|
@@ -35,7 +60,7 @@ please use the links above instead.
 only, and its ZIP is `week09-ranking-functions.zip`. Indexes and query
 performance moved to the optional Bonus Week 13.
 
-## 🗂️ What Is Inside a ZIP File
+### 🗂️ What Is Inside a ZIP File
 
 Each ZIP file holds one folder with two folders inside it.
 For example, `week03-sql-basics.zip` gives you:
@@ -53,7 +78,7 @@ folder from [`weekly_reviews/`](../weekly_reviews).
 Each folder has its own `data/` folder. Nothing depends on another
 week, so every week works on its own.
 
-## 🍎 On a MacBook
+### 🍎 On a MacBook
 
 1. Click the link for your week. The file goes to your **Downloads**
    folder.
@@ -74,7 +99,7 @@ week, so every week works on its own.
    Marimo opens in your browser and lists the notebooks in that
    folder. Click one to open it.
 
-## 🪟 On Windows
+### 🪟 On Windows
 
 1. Click the link for your week. The file goes to your **Downloads**
    folder.
@@ -111,7 +136,7 @@ If `marimo` is "not recognized" on either computer, see the
 installation guide in
 [`software_installation/`](../software_installation).
 
-## 🔄 Getting Updates
+### 🔄 Getting Updates
 
 The ZIP files are **rebuilt automatically** every time the course
 files change. The link always gives you the newest version.
@@ -124,22 +149,36 @@ You can see when the files were last updated on the
 [Releases page](https://github.com/mahmoudparsian/OMIS-105/releases/tag/weekly-zips).
 Look for the line that starts with **"Last updated"**.
 
-## 🖥️ Optional: Stay Up to Date with GitHub Desktop
+## 3. GitHub Desktop — Optional
 
-The ZIP files above are all you need. If you would rather get every update
+The ZIP files of route 2 are all you need. If you would rather get every update
 with one click, you can use the free
 [GitHub Desktop](https://desktop.github.com/) app (Mac and Windows).
 This is **optional**.
 
-**Do I need a GitHub account?** No. The course repository is public, so you
-can download it without signing in. A free account doesn't hurt, but the
-course never asks for one.
+**You need a free GitHub account.** GitHub Desktop asks you to sign in.
+You won't upload anything: the account is only used to download the course.
+
+**Once: create your GitHub account (about 5 minutes)**
+
+1. Go to [github.com/signup](https://github.com/signup).
+2. Enter your email (your SCU email or a personal one), a password, and a
+   **username** (it is public, so a professional one, e.g. `jsmith-dev`).
+3. Solve the short puzzle, then type the **code GitHub emails you**.
+4. If GitHub asks about a plan, choose **Free**. You can skip the
+   personalization questions.
+5. If GitHub ever asks you to set up **two-factor authentication**, follow
+   its steps (an authenticator app on your phone, or a passkey).
+
+Already have a GitHub account? Use it.
 
 **Once: download the course**
 
 1. Install GitHub Desktop and open it.
-2. On the welcome screen, **skip** signing in. If it asks for a name and
-   email for Git, any values are fine (you won't upload anything).
+2. Click **Sign in to GitHub.com**. Your browser opens: sign in with your
+   GitHub account and click **Authorize**, then go back to GitHub Desktop.
+   If it asks you to **configure Git** (name and email), keep the values
+   it suggests and click **Finish**.
 3. **File → Clone repository… → URL** tab, paste
    `https://github.com/mahmoudparsian/OMIS-105`, choose a folder (for
    example `Documents/GitHub`), and click **Clone**.
