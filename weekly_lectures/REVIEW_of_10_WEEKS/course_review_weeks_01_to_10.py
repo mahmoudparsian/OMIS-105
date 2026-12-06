@@ -211,6 +211,12 @@ def _():
     return con, pd, plt, run, sql, toy_sql
 
 
+@app.cell
+def _(sql):
+    sql("SELECT * FROM products")
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -255,6 +261,7 @@ def _(mo):
 
     - A **primary key** identifies each row: unique, never `NULL`.
     - A **foreign key** (`REFERENCES`) links a row to a row in another table.
+    - **One-to-One**
     - **One-to-many (1:N):** one customer → many orders (`orders.customer_id`).
     - **Many-to-many (M:N):** a product has many suppliers, and a supplier supplies
       many products. It needs a **link table**, `product_suppliers`, whose primary key
