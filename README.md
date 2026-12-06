@@ -65,7 +65,7 @@ information every day.
 |[`resources`](./resources)| DuckDB Resources, Examples, Sample Databases |
 |[`tutorials`](./tutorials) | Database Tutorials and Notebooks |
 |[`applications`](./applications) | Sample Streamlit apps built with DuckDB (e.g. the In-N-Out POS + analytics teaching app) |
-|[`data`](./data) | Sample data files (CSV and Parquet) |
+|[`data`](./data) | Extra practice datasets (CSV): bike sharing, US presidents, 2024 Olympic medals |
 |[`software_installation`](./software_installation) | Required software and step-by-step install/verification guides for Python, DuckDB, Marimo, Pandas, Matplotlib, and qStudio |
 
 📦 **No git?** Download any week — its lectures and review together — as one ZIP file. See the [download guide](./course_information/DOWNLOADING_COURSE_FILES.md) for the links and step-by-step help on Mac and Windows.
