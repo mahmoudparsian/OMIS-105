@@ -6,4 +6,3 @@ A CSV of the US presidents, scraped from Wikipedia's
 | File | Description |
 |---|---|
 | `us_presidents.csv` | 47 rows (one per president), columns: `number`, `portrait` (image URL), `name`, `date_of_birth`, `date_of_death`, `term`, `party`, `election`, `vice_president` |
-| `us_presidents.html` | The raw source table, saved for reference |
