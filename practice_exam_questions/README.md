@@ -2,6 +2,8 @@
 
 | Exam | Coverage |
 |------|----------|
+|[`final_exam_practice_1.py`](./final_exam_practice/final_exam_practice_1.py) | Questions: Weeks 1-10|
+|[`final_exam_practice_1_answer_key.py`](./final_exam_practice/final_exam_practice_1_answer_key.py) | Answers: Questions: Weeks 1-10|
 |[`midterm_exam_practice/midterm_exam_practice_1.md`](./midterm_exam_practice/midterm_exam_practice_1.md)| Weeks 1-5 |
 |[`midterm_exam_practice/midterm_exam_practice_2.md`](./midterm_exam_practice/midterm_exam_practice_2.md)| Weeks 1-3 |
 |[`midterm_exam_practice/midterm_exam_practice_3.md`](./midterm_exam_practice/midterm_exam_practice_3.md)| Weeks 1-5 (Employees & Departments database) |
