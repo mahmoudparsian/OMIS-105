@@ -23,7 +23,7 @@ style: |
 ## macOS: install DuckDB and run your first queries
 OMIS 105 - Fall 2026
 
-Examples were made with DuckDB 1.5.5 and re-checked on **DuckDB 2.0.0** (2026-11-13). DuckDB **2.0** or newer is required for this course; the version banner and some messages look slightly different from the examples.
+Examples were checked on **DuckDB 2.0.0** (2026-11-13). DuckDB **2.0** or newer is required for this course; on a newer 2.x release the version banner and a few messages may look slightly different.
 
 Reviewed October 2, 2026. Start here, then follow the slides in order.
 
@@ -624,7 +624,7 @@ Send the instructor:
 - `duckdb --version`, if available; redact private path information.
 
 Use the help pages in this guide and the official references below.
-Examples were made with 1.5.5 and re-checked on 2.0.0; check `.help` and `duckdb -help` for your installed version.
+Examples were checked on DuckDB 2.0.0; check `.help` and `duckdb -help` for your installed version.
 
 ---
 
@@ -639,4 +639,4 @@ Examples were made with 1.5.5 and re-checked on 2.0.0; check `.help` and `duckdb
 - [Apple: opening downloaded applications safely](https://support.apple.com/en-us/102445)
 
 SQL, CSV, scripts, saved databases, and full-path commands were tested
-on macOS with DuckDB 1.5.5 and re-checked with DuckDB 2.0.0. Installation permissions depend on your Mac.
+on macOS with DuckDB 2.0.0. Installation permissions depend on your Mac.

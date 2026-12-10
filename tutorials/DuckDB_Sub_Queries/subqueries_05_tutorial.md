@@ -417,7 +417,7 @@ ORDER BY sale_id;
 * Comparing `amount` alone would match **any** product sold for 1200.00; 
   comparing the pair keeps only Laptops sold for 1200.00.
 
-> **DuckDB 1.5 note:** writing `WHERE (product, amount) = (SELECT product, amount ...)` 
+> **DuckDB 2.0 note:** writing `WHERE (product, amount) = (SELECT product, amount ...)` 
 > fails with *"Subquery returns 2 columns - expected 1"*. Use `IN` as shown above.
 
 **Rule:** Always understand how many rows and columns a subquery can return before choosing the outer comparison.

@@ -204,5 +204,5 @@ python -m py_compile app.py build_duckdb.py    # syntax check
 ```
 
 `.streamlit/config.toml` pins a light theme so text stays readable. Requires
-`streamlit>=1.40`, `duckdb>=1.1`, `pandas>=2.0`, `altair>=5.0` (plus
+`streamlit>=1.40`, `duckdb>=2.0`, `pandas>=2.0`, `altair>=5.0` (plus
 `anthropic` / `python-dotenv` for the optional Ask-Claude box).

@@ -146,7 +146,7 @@ FROM (
 > WHERE salary > (SELECT salary FROM employees);
 > ```
 >
-> DuckDB 1.5 answers: `Invalid Input Error: More than one row returned by a subquery used as an expression - scalar subqueries can only return a single row.` The fix is to return one value (`MAX(salary)`, `AVG(salary)`) or to use `IN` / `ANY` / `ALL`.
+> DuckDB 2.0 answers: `Invalid Input Error: More than one row returned by a subquery used as an expression - scalar subqueries can only return a single row.` The fix is to return one value (`MAX(salary)`, `AVG(salary)`) or to use `IN` / `ANY` / `ALL`.
 
 ---
 

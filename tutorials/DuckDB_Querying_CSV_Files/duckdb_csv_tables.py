@@ -210,7 +210,7 @@ def _(duckdb):
 @app.cell
 def _(con):
     # Method 2: CREATE TABLE directly from a CSV file path
-    # (DuckDB 0.9+ supports this shorthand)
+    # (DuckDB supports this shorthand)
     con.execute("""
         CREATE TABLE sales AS
         SELECT *
@@ -913,7 +913,7 @@ def _(mo):
     | Method | Use Case | Example |
     |--------|----------|--------|
     | `read_csv_auto('file.csv')` | Auto-detect everything | `SELECT * FROM read_csv_auto('data.csv')` |
-    | `'file.csv'` (string literal) | Quick shorthand (DuckDB 0.9+) | `SELECT * FROM 'data.csv'` |
+    | `'file.csv'` (string literal) | Quick shorthand | `SELECT * FROM 'data.csv'` |
     | `read_csv(...)` with columns | Explicit type control | `read_csv('f.csv', columns={...})` |
     | `COPY ... FROM` | Bulk loading (fastest) | `COPY t FROM 'f.csv' (HEADER true)` |
     | Glob patterns | Multiple files | `read_csv_auto('dir/*.csv')` |
